@@ -167,9 +167,17 @@
 </div>
 
 <script>
-const ogp=new OpenGameSDK({ui:{usePointsWidget:true,theme:'dark'}});
-let sdkReady=false;
-(async()=>{try{await ogp.init({gameId:'0087f5f7-5977-4832-9989-ba2bc5d71999'});sdkReady=true;}catch(e){console.warn('SDK init failed',e);}})();
+const ogp = new OpenGameSDK({ ui: { usePointsWidget: true, theme: 'dark' } });
+let sdkReady = false;
+
+(async () => {
+  try {
+    await ogp.init({ gameId: '2af56e31-231c-4ae6-aa83-78bbfca2366a' });
+    sdkReady = true;
+  } catch (e) {
+    console.warn('SDK init failed – standalone mode', e);
+  }
+})();
 
 const STARTING_BALANCE=10000;
 let balance=STARTING_BALANCE,peakBalance=balance,totalPnl=0,tradeCount=0,totalPointsEarned=0,pointsAccum=0;
